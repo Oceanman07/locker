@@ -347,9 +347,10 @@ func decryptToText(gcm cipher.AEAD, encryptedFilePath string) (string, error) {
 }
 
 func Unlock(passphrase, encryptedFilePath string, keepAfterUnlock, unlockAsText bool) (string, error) {
+	var unlockToFile bool = false
 	defer func() {
 		if !keepAfterUnlock {
-			if !unlockAsText {
+			if unlockToFile {
 				os.Remove(encryptedFilePath)
 			}
 		}
@@ -373,6 +374,7 @@ func Unlock(passphrase, encryptedFilePath string, keepAfterUnlock, unlockAsText 
 		if err != nil {
 			return "", err
 		}
+		unlockToFile = true
 		return originalFile, nil
 	}
 }
